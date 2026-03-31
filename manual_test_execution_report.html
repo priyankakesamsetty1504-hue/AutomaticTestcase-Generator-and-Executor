@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VWO Manual Login - Execution Report</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; color: #333; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h3 { color: #34495e; margin-top: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; font-weight: 600; color: #2c3e50; }
+        tr:hover { background-color: #f5f5f5; }
+        .info-panel { background: #e8f4f8; padding: 15px; border-left: 4px solid #3498db; margin-bottom: 20px; }
+        .summary { background: #fdfaf6; padding: 15px; border-left: 4px solid #f39c12; margin-bottom: 30px; }
+        .status-blocked { font-weight: bold; color: #d35400; background: #fdebd0; padding: 4px 8px; border-radius: 4px; }
+        .status-pass { font-weight: bold; color: #27ae60; background: #d4efdf; padding: 4px 8px; border-radius: 4px; }
+        code { background-color: #f1f1f1; padding: 2px 4px; border-radius: 3px; font-family: monospace; color: #c0392b; }
+    </style>
+</head>
+<body>
+
+    <h1>VWO Manual Login - Execution Report</h1>
+    
+    <div class="info-panel">
+        <strong>Execution Date:</strong> 2026-03-25<br>
+        <strong>Application URL:</strong> <a href="https://app.vwo.com/#/login">https://app.vwo.com/#/login</a><br>
+        <strong>Tester:</strong> Antigravity Browser Subagent
+    </div>
+
+    <div class="summary">
+        <h3>Summary</h3>
+        <p>The 5 manual test cases were executed on the VWO live login page. VWO employs a strict rate-limiting and reCAPTCHA security mechanism. After repeated failed login attempts, the site triggered a persistent "I'm not a robot" CAPTCHA.</p>
+    </div>
+
+    <h3>Detailed Findings</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Test Case</th>
+                <th>Scenario</th>
+                <th>Input</th>
+                <th>Actual Result</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>TC 01</strong></td>
+                <td>Successful login with valid credentials (Mock)</td>
+                <td>Email: <code>valid.email@example.com</code><br>Password: <code>Password123!</code></td>
+                <td>Error: "Your email, password, IP address or location did not match"</td>
+                <td><span class="status-blocked">⚠️ Blocked (No valid creds)</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC 02</strong></td>
+                <td>Login failure with invalid password</td>
+                <td>Email: <code>test@gmail.com</code><br>Password: <code>WrongPassword123!</code></td>
+                <td>Error: "Your email, password, IP address or location did not match"</td>
+                <td><span class="status-pass">✅ Pass</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC 03</strong></td>
+                <td>Login failure with unregistered email</td>
+                <td>Email: <code>unregistered.email.abcd123@example.com</code><br>Password: <code>somePassword!123</code></td>
+                <td>Error: "Your email, password, IP address or location did not match"</td>
+                <td><span class="status-pass">✅ Pass</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC 04</strong></td>
+                <td>Validation error with invalid email format</td>
+                <td>Email: <code>random_string_no_at_symbol</code></td>
+                <td>Error: "Your email, password, IP address or location did not match" (Form submission blocked by CAPTCHA)</td>
+                <td><span class="status-blocked">⚠️ Blocked by CAPTCHA</span></td>
+            </tr>
+            <tr>
+                <td><strong>TC 05</strong></td>
+                <td>Validation error for empty credentials</td>
+                <td>Expected Frontend Validation</td>
+                <td>Error: "Your email, password, IP address or location did not match" (System persisted previous state/CAPTCHA)</td>
+                <td><span class="status-blocked">⚠️ Blocked by CAPTCHA</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Execution Recording</h3>
+    <p>The manual execution of these test cases by the browser subagent has been recorded:</p>
+    <img src="file:///C:/Users/Priyanka/.gemini/antigravity/brain/7a823248-6d8b-4e16-8c37-823f5b08c492/vwo_login_manual_tests_1774401778308.webp" alt="Execution Video WebP" style="max-width: 800px; border: 1px solid #ccc; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+
+</body>
+</html>
